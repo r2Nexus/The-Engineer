@@ -191,7 +191,7 @@
   "THEENGINEER-E_M_PLANT.description": "#Whenever you spend *Charge*, draw 1 card.",
 
   "THEENGINEER-TRAIN_RAMP.title": "Train Ramp",
-  "THEENGINEER-TRAIN_RAMP.description": "#Whenever you draw a *Wagon card, deal {Damage:diff()} damage to a random enemy.",
+  "THEENGINEER-TRAIN_RAMP.description": "#Whenever you play a *Wagon card, deal {Damage:diff()} damage to a random enemy.",
 
   "THEENGINEER-TRAIN_STOP.title": "Train Stop",
   "THEENGINEER-TRAIN_STOP.description": "#At the start of your turn, add a random *Wagon card to your [gold]Hand[/gold]. It gains [gold]Ethereal[/gold].",
