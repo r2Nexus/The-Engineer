@@ -14,7 +14,7 @@ using TheEngineer.TheEngineerCode.Powers;
 namespace TheEngineer.TheEngineerCode.Cards.Powers;
 
 [Pool(typeof(TheEngineerCardPool))]
-public class EconomyBoom() : TheEngineerCard(2,
+public class EconomyBoom() : TheEngineerCard(1,
     CardType.Power, CardRarity.Rare,
     TargetType.Self)
 {
