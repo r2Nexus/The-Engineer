@@ -45,7 +45,7 @@ public sealed class ProductivityModule : TheEngineerRelic
             player,
             choiceContext,
             1,
-            MaterialDestination.Discard,
+            MaterialDestination.Hand,
             this);
     }
 
