@@ -53,7 +53,7 @@ public sealed class CycleHoverTip : IResolvingHoverTip
         if (_upgrade)
         {
             card = (CardModel)card.MutableClone();
-            card.UpgradeInternal();
+            card.UpgradeInternal(silent: true);
             card.FinalizeUpgradeInternal();
         }
 
