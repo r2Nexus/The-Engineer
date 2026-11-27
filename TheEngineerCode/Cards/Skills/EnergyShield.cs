@@ -45,11 +45,8 @@ public sealed class EnergyShield() : TheEngineerCard(
             Owner.Creature,
             "Cast",
             Owner.Character.CastAnimDelay);
-        await CreatureCmd.GainBlock(
-            Owner.Creature,
-            DynamicVars.Block.BaseValue,
-            ValueProp.Unpowered,
-            null);
+        
+        await CommonActions.CardBlock(this, cardPlay);
 
         if (await ChargeHelper.TrySpendFullCharge(choiceContext, this, this))
         {
