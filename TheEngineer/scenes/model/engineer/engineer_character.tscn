@@ -43,72 +43,72 @@ render_target_update_mode = 4
 [node name="Node3D" parent="Visuals/CharBox/SubViewportContainer/SubViewport" instance=ExtResource("1_oqiyb")]
 
 [node name="Skeleton3D" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature" index="0"]
-bones/0/position = Vector3(0.0013604457, -0.095607586, 0.6195999)
-bones/0/rotation = Quaternion(-0.19390598, -0.0020767094, 0.008345933, 0.9809824)
-bones/1/rotation = Quaternion(0.11110531, -0.0012468832, 0.0021891557, 0.9938055)
-bones/2/rotation = Quaternion(0.06195355, 0.0016567489, -0.022690617, 0.9978197)
-bones/3/rotation = Quaternion(0.017020231, 0.00017199035, 0.011078292, 0.9997938)
-bones/4/rotation = Quaternion(0.008759486, -0.03391835, 0.9985559, 0.040731173)
-bones/5/rotation = Quaternion(-0.123879135, 0.0077311755, -0.053966783, 0.99079865)
-bones/6/rotation = Quaternion(-0.004190953, -0.16581458, 0.969324, -0.18138121)
-bones/7/rotation = Quaternion(0.06501962, 0.069436334, -0.6213912, 0.7777043)
-bones/9/rotation = Quaternion(0.100066006, -0.16229267, 0.9170085, 0.35034737)
-bones/10/rotation = Quaternion(-0.03793696, 0.0030016575, 0.2759573, 0.9604163)
-bones/11/rotation = Quaternion(-0.024851972, -0.18879603, 0.9732243, -0.12873605)
-bones/12/rotation = Quaternion(-0.011688621, -5.3743483e-05, 0.23836735, 0.97110474)
-bones/13/position = Vector3(-1.2973754, 1.2568679, -0.14243178)
-bones/13/rotation = Quaternion(0.019939296, -0.031631548, 0.50517297, 0.8622078)
+bones/0/position = Vector3(0.05606604, -0.025982413, 0.6195999)
+bones/0/rotation = Quaternion(-0.19375211, -0.014512956, -0.0063495357, 0.9809227)
+bones/1/rotation = Quaternion(0.11180381, -0.015661223, -0.017328678, 0.99345577)
+bones/2/rotation = Quaternion(0.06243904, -0.03135912, 0.016216218, 0.9974242)
+bones/3/rotation = Quaternion(0.01695209, 0.017086301, -0.013565285, 0.99961835)
+bones/4/rotation = Quaternion(0.024661101, 0.062230177, 0.9970384, 0.037863657)
+bones/5/rotation = Quaternion(-0.33646506, 0.004809087, -0.19611017, 0.92103696)
+bones/6/rotation = Quaternion(-0.00031968966, -0.17318127, 0.97504526, -0.13890621)
+bones/7/rotation = Quaternion(0.064530194, 0.070110865, -0.6530575, 0.7512897)
+bones/9/rotation = Quaternion(0.10386174, -0.16596074, 0.9339255, 0.29908696)
+bones/10/rotation = Quaternion(-0.026884098, 0.0030638603, 0.19555764, 0.98031884)
+bones/11/rotation = Quaternion(-0.014839707, -0.19409703, 0.97087497, -0.1396707)
+bones/12/rotation = Quaternion(-0.011069712, -5.3911885e-05, 0.22574593, 0.97412336)
+bones/13/position = Vector3(-1.3630102, 1.5988582, -0.14243184)
+bones/13/rotation = Quaternion(0.094651476, -0.067713894, 0.4401231, 0.8903638)
 bones/15/position = Vector3(-2.4357157, -3.931696, 0.7986387)
-bones/19/position = Vector3(0.37615445, 1.114823, -0.85384226)
-bones/19/rotation = Quaternion(0.048824195, 0.04411483, 0.67044055, 0.73903954)
+bones/19/position = Vector3(0.29258463, 1.3416555, -0.8538427)
+bones/19/rotation = Quaternion(0.031214256, 0.017521262, 0.63940513, 0.7680364)
 
 [node name="Bone_003" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="0"]
-transform = Transform3D(0.99999577, 0.0012897459, -0.002573441, -0.0012651825, 0.99995375, 0.009523772, 0.0025856057, -0.009520516, 0.9999512, -0.0649395, 4.1962795, -0.28773552)
+transform = Transform3D(0.9951704, 0.02142063, -0.095794335, -0.02072144, 0.9997509, 0.008287717, 0.095947966, -0.006262768, 0.99536645, 0.19636211, 4.2659307, -0.2769896)
 
 [node name="Bone_002" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="1"]
-transform = Transform3D(0.9997198, 0.02353403, -0.0024948502, -0.023403142, 0.99877685, 0.04355389, 0.0035167984, -0.04348334, 0.9990478, -0.0764309, 3.7085881, -0.2665031)
+transform = Transform3D(0.9915883, -0.0017213067, -0.12941958, 0.0072701853, 0.99907357, 0.04241483, 0.12922665, -0.04299903, 0.9906822, 0.1972026, 3.7780943, -0.25599366)
 
 [node name="Bone_012" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="2"]
-transform = Transform3D(-0.9856586, -0.1654526, -0.033172864, 0.16853927, -0.9749604, -0.14507459, -0.008339287, -0.14858511, 0.9888641, -1.1534556, 2.1033216, -0.013903722)
+transform = Transform3D(-0.8719634, -0.43773678, -0.21923608, 0.4891431, -0.7976533, -0.35282856, -0.020428352, -0.41489184, 0.9096411, -0.9831433, 2.291068, 0.2176384)
 
 [node name="Bone_007" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="3"]
-transform = Transform3D(-0.99812776, -0.06023161, 0.010523763, 0.06097992, -0.99319595, 0.09921222, 0.004476442, 0.09966834, 0.9950105, -1.0573736, 3.6876822, -0.17289603)
+transform = Transform3D(-0.99244285, -0.12260511, -0.004802216, 0.116238065, -0.95199746, 0.28317738, -0.039290655, 0.2804795, 0.95905536, -0.78756225, 3.809708, -0.22978649)
 
 [node name="Bone_009" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="4"]
-transform = Transform3D(-0.56979835, -0.82067895, -0.04261321, 0.821322, -0.5704512, 0.0039794147, -0.027574599, -0.032731682, 0.9990838, 1.5619584, 1.9391872, -0.80650663)
+transform = Transform3D(-0.37378016, -0.92261875, -0.09519919, 0.9268548, -0.3754198, -0.000740543, -0.03505647, -0.088512585, 0.995458, 1.6256585, 1.8840722, -0.7259363)
 
 [node name="Bone_008" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="5"]
-transform = Transform3D(-0.9260444, 0.3735944, 0.0535629, -0.3772607, -0.9122464, -0.15962833, -0.010773681, -0.16803008, 0.98572326, 0.8923987, 3.5741243, -0.50536156)
+transform = Transform3D(-0.9669753, 0.25337526, -0.027562037, -0.24463597, -0.9530412, -0.17851056, -0.07149789, -0.16587262, 0.9835521, 1.1715567, 3.592122, -0.4286578)
 
 [node name="Bone_001" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="6"]
-transform = Transform3D(0.9997542, -0.021426594, -0.005683866, 0.022074565, 0.9857481, 0.1667731, 0.00202948, -0.16685762, 0.9859788, -0.015474748, 0.90425134, 0.2081872)
+transform = Transform3D(0.997013, 0.04273835, -0.064330064, -0.031546745, 0.9856386, 0.16589513, 0.070496276, -0.16337025, 0.98404276, 0.07561706, 0.97406894, 0.20877549)
 
 [node name="Bone_014" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="7"]
-transform = Transform3D(-0.98517495, -0.16881834, 0.030499361, 0.1671074, -0.9845707, -0.05191522, 0.038792998, -0.04604883, 0.9981854, -2.005036, -1.4193411, 0.9159328)
+transform = Transform3D(-0.96737003, -0.250927, 0.03507447, 0.24954638, -0.9675594, -0.039429113, 0.04383044, -0.029389845, 0.9986063, -1.7954546, -1.4628227, 0.87363225)
 
 [node name="Bone_004" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="8"]
-transform = Transform3D(-0.7460495, -0.6623326, 0.06874099, 0.6645541, -0.7471107, 0.013887882, 0.04215868, 0.056043223, 0.99753755, -0.4225606, 0.36568993, 0.7820318)
+transform = Transform3D(-0.797269, -0.6002286, 0.06393157, 0.6017715, -0.79864264, 0.0063462257, 0.047249272, 0.04353185, 0.99793386, -0.3613609, 0.44533077, 0.769624)
 
 [node name="Bone_016" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="9"]
-transform = Transform3D(-0.7237887, 0.68993396, 0.011002418, -0.69002074, -0.72367054, -0.013118478, -0.0010887105, -0.017086837, 0.9998532, 1.3459573, -2.1343436, 0.44090468)
+transform = Transform3D(-0.74558014, 0.66639555, 0.005203255, -0.6663444, -0.7453635, -0.020452453, -0.009751069, -0.018716019, 0.99977714, 1.3995283, -2.0848787, 0.44475615)
 
 [node name="Bone_005" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="10"]
-transform = Transform3D(-0.9610115, 0.27650654, -0.00072330376, -0.27650452, -0.9609861, 0.007105261, 0.0012695789, 0.0070283115, 0.99997413, 0.6593385, 0.25196776, 0.423452)
+transform = Transform3D(-0.962701, 0.27051002, -0.005538065, -0.27050808, -0.9627168, -0.001094073, -0.00562755, 0.00044491887, 0.9999838, 0.7278, 0.30573034, 0.4436513)
 
 [node name="Bone" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="11"]
-transform = Transform3D(0.999852, -0.015569051, -0.0073110815, 0.017179796, 0.92466146, 0.38040197, 0.0008377784, -0.38047132, 0.92479205, 0.0013604457, -0.095607586, 0.6195999)
+transform = Transform3D(0.99949807, 0.018080633, -0.026011694, -0.006832974, 0.92483944, 0.38029584, 0.030932643, -0.37992728, 0.9244988, 0.05606604, -0.025982413, 0.6195999)
 
 [node name="Bone_013" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="12"]
-transform = Transform3D(-0.73544705, -0.67758185, 0.00043242425, 0.67757463, -0.7354419, -0.004190065, 0.003157135, -0.0027885735, 0.999991, -1.2973754, 1.2568681, -0.14243172)
+transform = Transform3D(-0.6348737, -0.77259386, 0.005829118, 0.7603668, -0.6261288, -0.17264026, 0.13703059, -0.10517252, 0.9849675, -1.3630102, 1.5988585, -0.14243174)
 
 [node name="Gun" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="14"]
-transform = Transform3D(-0.30310243, -0.95244557, 0.031242698, 0.95295775, -0.302926, 0.01034802, -0.00039172545, 0.032909468, 0.99945813, -0.43509868, 1.1939625, -0.7458688)
+transform = Transform3D(-0.2198462, -0.975056, -0.030548193, 0.97545004, -0.22013107, 0.0062543657, -0.012822978, -0.028423276, 0.99951357, -0.51408243, 1.4899625, -0.7959962)
 
 [node name="Bone_010" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="15"]
-transform = Transform3D(0.09712659, -0.98665625, 0.13067265, 0.9952718, 0.09625123, -0.013013284, 0.00026223058, 0.13131875, 0.9913401, 0.37615445, 1.114823, -0.85384226)
+transform = Transform3D(0.18170837, -0.98107857, 0.06683102, 0.98326623, 0.18037368, -0.025540993, 0.013003169, 0.07035371, 0.9974373, 0.29258463, 1.3416555, -0.8538427)
 
 [node name="BoneAttachment3D" parent="Visuals/CharBox/SubViewportContainer/SubViewport/Node3D/engineer_char/Armature/Skeleton3D" index="17"]
-transform = Transform3D(-0.30310243, -0.95244557, 0.031242698, 0.95295775, -0.302926, 0.01034802, -0.00039172545, 0.032909468, 0.99945813, -0.43509868, 1.1939625, -0.7458688)
+transform = Transform3D(-0.2198462, -0.975056, -0.030548193, 0.97545004, -0.22013107, 0.0062543657, -0.012822978, -0.028423276, 0.99951357, -0.51408243, 1.4899625, -0.7959962)
 
 [node name="Bounds" type="Control" parent="."]
 layout_mode = 3

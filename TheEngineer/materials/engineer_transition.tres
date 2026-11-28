@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://c6clwxu4dnknd"]
+
+[ext_resource type="Shader" uid="uid://cdi2cc3nw68jx" path="res://TheEngineer/materials/engineer_transition.gdshader" id="1_k3jhi"]
+[ext_resource type="Texture2D" uid="uid://cfg6338aowdbq" path="res://TheEngineer/images/charui/engineer_transition.png" id="2_5o1ma"]
+
+[resource]
+shader = ExtResource("1_k3jhi")
+shader_parameter/transitionTex = ExtResource("2_5o1ma")
+shader_parameter/threshold = 1.0
