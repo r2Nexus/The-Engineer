@@ -55,6 +55,9 @@ public class TheEngineer : PlaceholderCharacterModel
     public override string CustomCharacterSelectBg => "res://TheEngineer/scenes/character_select.tscn";
     public override string? CustomCharacterSelectIconPath => "res://TheEngineer/images/charui/select/character_select_engineer.png";
 
+    public override string CustomCharacterSelectTransitionPath =>
+        "res://TheEngineer/materials/engineer_transition.tres";
+
     public override CardPoolModel CardPool => ModelDb.CardPool<TheEngineerCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<TheEngineerRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<TheEngineerPotionPool>();
@@ -106,6 +109,7 @@ public class TheEngineer : PlaceholderCharacterModel
 
     public override int BaseOrbSlotCount => 4;
     public override string CustomIconTexturePath => "head.png".CharacterUiPath();
+    public override string? CustomIconOutlineTexturePath => "head_outline".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "engin_marker.png".CharacterUiPath();
     

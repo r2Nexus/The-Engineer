@@ -18,7 +18,8 @@ public class ArtilleryShell() : TheEngineerCard(0,
     private const decimal UPGRADE_DAMAGE = 3m;
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(BASE_DAMAGE, ValueProp.Move)
+        new DamageVar(BASE_DAMAGE, ValueProp.Move),
+        new CardsVar(1)
     ];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
@@ -33,6 +34,8 @@ public class ArtilleryShell() : TheEngineerCard(0,
     {
         await CommonActions.CardAttack(this, play)
             .Execute(choiceContext);
+        
+        await CommonActions.Draw(this, choiceContext);
     }
 
     protected override void OnUpgrade()

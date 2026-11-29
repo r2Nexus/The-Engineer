@@ -1,4 +1,5 @@
 ﻿using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -17,24 +18,18 @@ public class TrainRampPower : TheEngineerPower
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
     ];
-
-    public override async Task AfterCardDrawn(
-        PlayerChoiceContext choiceContext,
-        CardModel card,
-        bool causedByHandDraw)
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if(card.Owner.Creature != Owner) return;
-        if (!card.Tags.Contains(TheEngineerCardTags.Wagon))
-            return;
-
+        if(cardPlay.Player != Owner.Player) return;
+        if(!cardPlay.Card.Tags.Contains(TheEngineerCardTags.Wagon)) return;
+        
         Creature? target = CombatState.RunState.Rng.CombatTargets.NextItem(
             CombatState.HittableEnemies);
 
         if (target == null)
             return;
-
+        
         Flash();
-
         
         await CreatureCmd.Damage(
             choiceContext,
