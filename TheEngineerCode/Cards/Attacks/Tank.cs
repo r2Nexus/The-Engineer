@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using BaseLib.Extensions;
-using BaseLib.Utils;
-using MegaCrit.Sts2.Core.Commands;
+﻿using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -12,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using TheEngineer.TheEngineerCode.Character;
 using TheEngineer.TheEngineerCode.Util;
 
-namespace TheEngineer.TheEngineerCode.Cards.Skills;
+namespace TheEngineer.TheEngineerCode.Cards.Attacks;
 
 [Pool(typeof(TheEngineerCardPool))]
 public class Tank : TheEngineerCard
@@ -30,7 +25,7 @@ public class Tank : TheEngineerCard
 
     public Tank() : base(
         2,
-        CardType.Skill,
+        CardType.Attack,
         CardRarity.Uncommon,
         TargetType.AnyEnemy)
     {
