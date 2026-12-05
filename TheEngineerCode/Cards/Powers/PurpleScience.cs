@@ -47,6 +47,6 @@ public class PurpleScience() : TheEngineerCard(1,
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Power<PurpleSciencePower>().UpgradeValueBy(1);
     }
 }
