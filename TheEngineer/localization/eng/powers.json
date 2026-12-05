@@ -76,8 +76,8 @@
   "THEENGINEER-E_M_PLANT_POWER.smartDescription": "#Whenever you spend *Charge*, draw [blue]{Amount}[/blue] card{Amount:plural:|s}.",
 
   "THEENGINEER-TRAIN_RAMP_POWER.title": "Train Ramp",
-  "THEENGINEER-TRAIN_RAMP_POWER.description": "Whenever you draw a Wagon card, deal damage to a random enemy.",
-  "THEENGINEER-TRAIN_RAMP_POWER.smartDescription": "Whenever you draw a Wagon card, deal [blue]{Amount}[/blue] damage to a random enemy.",
+  "THEENGINEER-TRAIN_RAMP_POWER.description": "Whenever you play a Wagon card, deal damage to a random enemy.",
+  "THEENGINEER-TRAIN_RAMP_POWER.smartDescription": "Whenever you play a Wagon card, deal [blue]{Amount}[/blue] damage to a random enemy.",
 
   "THEENGINEER-TRAIN_STOP_POWER.title": "Train Stop",
   "THEENGINEER-TRAIN_STOP_POWER.description": "At the start of your turn, add a random Wagon card to your hand. It gains [gold]Ethereal[/gold].",
