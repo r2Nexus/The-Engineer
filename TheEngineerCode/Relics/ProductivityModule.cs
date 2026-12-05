@@ -1,14 +1,16 @@
-﻿using MegaCrit.Sts2.Core.Entities.Players;
+﻿using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using TheEngineer.TheEngineerCode.Cards;
+using TheEngineer.TheEngineerCode.Hooks;
 using TheEngineer.TheEngineerCode.Util;
 
 namespace TheEngineer.TheEngineerCode.Relics;
 
-public sealed class ProductivityModule : TheEngineerRelic
+public sealed class ProductivityModule : TheEngineerRelic, IOnConsumed
 {
     private bool _triggeredThisTurn;
 
@@ -22,11 +24,12 @@ public sealed class ProductivityModule : TheEngineerRelic
     ];
 
     public async Task OnConsumed(
-        PlayerChoiceContext choiceContext,
-        Player player,
-        int amount,
+        PlayerChoiceContext choiceContext, 
+        Player player, 
+        int amount, 
         MaterialSource source,
-        AbstractModel? causedBy)
+        AbstractModel? causedBy, 
+        CardPlay? play)
     {
         if (player != Owner)
             return;
