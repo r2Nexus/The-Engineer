@@ -46,7 +46,9 @@ public class Derailment() : TheEngineerCard(1,
             .GetPile(play.Target.Player)
             .Cards
             .Where(card =>
-                !card.Keywords.Contains(TheEngineerKeyWords.Wagon))
+                !card.Keywords.Contains(TheEngineerKeyWords.Wagon) &&
+                (card.CanPlay(out var reason, out _) ||
+                 reason == UnplayableReason.HasUnplayableKeyword))
             .ToList();
         
         for (int i = 0; i < DynamicVars.Cards.IntValue ; i++)
