@@ -5,6 +5,7 @@ using BaseLib.Hooks;
 using BaseLib.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -24,41 +25,48 @@ public sealed class OilPower : TheEngineerPower
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
     private  IEnumerable<string> ExtraRunAssetPaths => NGroundFireVfx.AssetPaths;
-
-    public override async Task BeforeDamageReceived(
+    
+    public override async Task AfterDamageReceived(
         PlayerChoiceContext choiceContext,
         Creature target,
-        decimal amount,
+        DamageResult result,
         ValueProp props,
         Creature? dealer,
         CardModel? cardSource)
     {
-        if (target != Owner)
+        if (target != Owner || Owner.IsDead)
             return;
-        
+
         if (!props.IsPoweredAttack())
             return;
-        
-        if (amount <= 0)
-            return;
 
-        var spent = Amount;
-        if (Amount <= 0)
+        if (result.TotalDamage <= 0 || Amount <= 0)
             return;
-
-        Flash();
 
         if (dealer != null)
         {
             var extraTrigger = dealer.Powers
                 .OfType<LightOilPower>()
                 .FirstOrDefault()?.Amount ?? 0;
-            for(int i = 0; i < extraTrigger; i++) await TriggerOil(choiceContext, dealer, cardSource, false);
+
+            for (int i = 0; i < extraTrigger; i++)
+            {
+                if (Owner.IsDead)
+                    return;
+
+                await TriggerOil(
+                    choiceContext, dealer, cardSource, false);
+            }
         }
 
-        if(cardSource is Liquefy) await TriggerOil(choiceContext, dealer, cardSource, spendOil: false);
-        
-        else await TriggerOil(choiceContext, dealer, cardSource, spendOil: true);
+        if (Owner.IsDead)
+            return;
+
+        await TriggerOil(
+            choiceContext,
+            dealer,
+            cardSource,
+            spendOil: cardSource is not Liquefy);
     }
     
     public async Task<int> TriggerOil(
@@ -73,7 +81,7 @@ public sealed class OilPower : TheEngineerPower
             return 0;
 
         Flash();
-
+        await Cmd.CustomScaledWait(0.1f, 0.2f);
         var room = NCombatRoom.Instance;
 
         room?.CombatVfxContainer.AddChildSafely(
