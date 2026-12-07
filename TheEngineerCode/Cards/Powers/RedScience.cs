@@ -21,9 +21,9 @@ public class RedScience() : TheEngineerCard(1,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        EngineerHoverTips.GetStaticHoverTip("THEENGINEER-PRODUCEALL"),
         EngineerHoverTips.GetStaticHoverTip("THEENGINEER-CONSUMEALL"),
-        HoverTipFactory.FromCard<Material>()
+        HoverTipFactory.FromCard<Material>(),
+        HoverTipFactory.FromPower<CopperPower>()
     ];
     
     protected override HashSet<CardTag> CanonicalTags => [TheEngineerCardTags.Science];
@@ -47,6 +47,6 @@ public class RedScience() : TheEngineerCard(1,
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Innate);
+        DynamicVars.Power<RedSciencePower>().UpgradeValueBy(1);
     }
 }

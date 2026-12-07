@@ -20,8 +20,8 @@
   "THEENGINEER-YELLOW_INSERTER_POWER.smartDescription": "At the start of your next [blue]{Amount}[/blue] turn{Amount:plural:|s}, draw [blue]{Cards}[/blue] card{Cards:plural:|s} and [gold]Produce[/gold] [blue]{Produce}[/blue].",
 
   "THEENGINEER-RED_SCIENCE_POWER.title": "Red Science",
-  "THEENGINEER-RED_SCIENCE_POWER.description": "At the start of your turn, [gold]Produce[/gold] 1.",
-  "THEENGINEER-RED_SCIENCE_POWER.smartDescription": "At the start of your turn, [gold]Produce[/gold] [blue]{Amount}[/blue].",
+  "THEENGINEER-RED_SCIENCE_POWER.description": "At the start of your turn, gain 1 [gold]Copper[/gold].", 
+  "THEENGINEER-RED_SCIENCE_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Copper[/gold].",
 
   "THEENGINEER-GREEN_SCIENCE_POWER.title": "Green Science",
   "THEENGINEER-GREEN_SCIENCE_POWER.description": "#Whenever you draw a *Charge card, increase its *Charge.",
@@ -141,5 +141,9 @@
 
   "THEENGINEER-KOVAREX_PROCESS_POWER.description": "#Add a copy of the first card each ally plays each turn to your hand.\nIt gains *Material.",
   "THEENGINEER-KOVAREX_PROCESS_POWER.smartDescription": "#Add a copy of the first [blue]{Amount}[/blue] {Amount:plural:card|cards} each ally plays each turn to your hand.\n{Amount:plural:It|They} gain{Amount:plural:s|} *Material*.",
-  "THEENGINEER-KOVAREX_PROCESS_POWER.title": "Kovarex Process"
+  "THEENGINEER-KOVAREX_PROCESS_POWER.title": "Kovarex Process",
+
+  "THEENGINEER-COPPER_POWER.description": "#Counts as *Material in *Hand. Gets *Consumed first.",
+  "THEENGINEER-COPPER_POWER.smartDescription": "#Counts as *Material in *Hand. Gets *Consumed first.",
+  "THEENGINEER-COPPER_POWER.title": "Copper"
 }

@@ -40,7 +40,8 @@ public static class MaterialHelper
         if (owner == null)
             return 0;
 
-        return GetMaterials(owner, source).Count;
+        return GetMaterials(owner, source).Count
+               + GetCopperAmount(owner, source);
     }
 
     public static bool CanConsumeMaterial(
@@ -60,7 +61,7 @@ public static class MaterialHelper
         if (HasFreeConsume(owner))
             return true;
 
-        return GetMaterials(owner, source).Count >= amount;
+        return CountMaterial(owner, source) >= amount;
     }
 
     public static Task<bool> ConsumeMaterial(CardModel sourceCard,
@@ -75,11 +76,13 @@ public static class MaterialHelper
             sourceCard,
             play);
 
-    public static async Task<bool> ConsumeMaterial(Player? owner,
+    public static async Task<bool> ConsumeMaterial(
+        Player? owner,
         PlayerChoiceContext choiceContext,
         int amount,
         MaterialSource source,
-        AbstractModel? causedBy = null, CardPlay? play = null)
+        AbstractModel? causedBy = null,
+        CardPlay? play = null)
     {
         if (owner == null || amount <= 0)
             return false;
@@ -99,11 +102,21 @@ public static class MaterialHelper
         }
 
         var materials = GetMaterials(owner, source);
+        var copperAmount = GetCopperAmount(owner, source);
 
-        if (materials.Count < amount)
+        if (materials.Count + copperAmount < amount)
             return false;
 
-        for (var i = 0; i < amount; i++)
+        var copperToSpend = Math.Min(copperAmount, amount);
+        var materialToSpend = amount - copperToSpend;
+
+        await SpendCopper(
+            owner,
+            choiceContext,
+            copperToSpend,
+            causedBy);
+
+        for (var i = 0; i < materialToSpend; i++)
             await ExhaustMaterial(choiceContext, materials[i].Card);
 
         await EngineerHooks.OnConsumed(
@@ -128,22 +141,31 @@ public static class MaterialHelper
             sourceCard,
             play);
 
-    public static async Task<int> ConsumeAllMaterial(Player? owner,
+    public static async Task<int> ConsumeAllMaterial(
+        Player? owner,
         PlayerChoiceContext choiceContext,
         MaterialSource source,
-        AbstractModel? causedBy = null, CardPlay? play = null)
+        AbstractModel? causedBy = null,
+        CardPlay? play = null)
     {
         if (owner == null)
             return 0;
 
         var materials = GetMaterials(owner, source);
-        var amount = materials.Count;
+        var copperAmount = GetCopperAmount(owner, source);
+        var amount = materials.Count + copperAmount;
 
         if (amount <= 0)
             return 0;
 
-        for (int i = 0; i < amount; i++)
-            await ExhaustMaterial(choiceContext, materials[i].Card);
+        await SpendCopper(
+            owner,
+            choiceContext,
+            copperAmount,
+            causedBy);
+
+        foreach (var material in materials)
+            await ExhaustMaterial(choiceContext, material.Card);
 
         await EngineerHooks.OnConsumed(
             owner.Creature.CombatState,
@@ -359,5 +381,31 @@ public static class MaterialHelper
                     causedByEthereal);
             }
         }
+    }
+    
+    private static int GetCopperAmount(Player owner, MaterialSource source)
+    {
+        if (source is not (MaterialSource.Hand or MaterialSource.Stock))
+            return 0;
+
+        return (int)(owner.Creature.Powers
+            .OfType<CopperPower>()
+            .FirstOrDefault(power => power.Amount > 0)?.Amount ?? 0m);
+    }
+
+    private static async Task SpendCopper(
+        Player owner,
+        PlayerChoiceContext choiceContext,
+        int amount,
+        AbstractModel? causedBy = null)
+    {
+        if (amount <= 0)
+            return;
+
+        await CommonActions.Apply<CopperPower>(
+            choiceContext,
+            owner.Creature,
+            causedBy as CardModel,
+            -amount);
     }
 }

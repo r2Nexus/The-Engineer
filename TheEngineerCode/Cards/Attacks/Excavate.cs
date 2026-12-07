@@ -22,18 +22,18 @@ public class Excavate() : TheEngineerCard(
     private const decimal UPGRADE_DAMAGE = 5m;
 
     private const decimal BASE_PRODUCE = 2m;
-    private const decimal BASE_FREE_CONSUME = 1m;
+    private const decimal BASE_COPPER = 2m;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(BASE_DAMAGE, ValueProp.Move),
         new ProduceVar(BASE_PRODUCE),
-        new PowerVar<FreeConsumePower>(BASE_FREE_CONSUME)
+        new PowerVar<CopperPower>(BASE_COPPER)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromPower<FreeConsumePower>(),
+        HoverTipFactory.FromPower<CopperPower>(),
         HoverTipFactory.FromCard<Material>()
     ];
 
@@ -52,7 +52,7 @@ public class Excavate() : TheEngineerCard(
             (int)DynamicVars.Produce().BaseValue,
             MaterialDestination.Hand);
 
-        await CommonActions.ApplySelf<FreeConsumePower>(choiceContext,this);
+        await CommonActions.ApplySelf<CopperPower>(choiceContext,this);
     }
 
     protected override void OnUpgrade()

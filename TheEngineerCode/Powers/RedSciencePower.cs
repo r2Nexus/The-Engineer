@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -13,18 +14,13 @@ public class RedSciencePower : TheEngineerPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+    ];
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if(player != Owner.Player) return;
         Flash();
-        await MaterialHelper.ProduceMaterial(
-            player,
-            choiceContext,
-            Amount,
-            MaterialDestination.Hand,
-            this);
+        await PowerCmd.Apply<CopperPower>(choiceContext, Owner, (decimal)Amount, Owner, null);
     }
 }

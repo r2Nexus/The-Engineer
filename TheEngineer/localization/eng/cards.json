@@ -102,7 +102,7 @@
   "THEENGINEER-BLACK_SCIENCE.description": "Gain {StrengthPower:diff()} [gold]Strength[/gold].",
 
   "THEENGINEER-RED_SCIENCE.title": "Red Science",
-  "THEENGINEER-RED_SCIENCE.description": "At the start of your turn, [gold]Produce[/gold] 1.",
+  "THEENGINEER-RED_SCIENCE.description": "At the start of your turn, gain {RedSciencePower:diff()} [gold]Copper[/gold].",
 
   "THEENGINEER-GREEN_SCIENCE.title": "Green Science",
   "THEENGINEER-GREEN_SCIENCE.description": "#Whenever you draw a *Charge card, increase its *Charge by {GreenSciencePower:diff()}.",
@@ -205,7 +205,7 @@
   "THEENGINEER-FLUID_WAGON.title": "Fluid Wagon",
   "THEENGINEER-FLUID_WAGON.description": "Deal {Damage:diff()} damage.\nApply {OilPower:diff()} [gold]Oil[/gold] for each [gold]Material[/gold] in your [gold]Hand[/gold].",
 
-  "THEENGINEER-EXCAVATE.description": "Deal {Damage:diff()} damage.\n[gold]Produce[/gold] {Produce:diff()}.\nYour next [gold]Consume[/gold] is free.",
+  "THEENGINEER-EXCAVATE.description": "Deal {Damage:diff()} damage.\n[gold]Produce[/gold] {Produce:diff()}.\nGain {CopperPower:diff()} [gold]Copper[/gold].",
   "THEENGINEER-EXCAVATE.title": "Excavate",
 
   "THEENGINEER-LIGHT_ARMOR.description": "#*Consume* {Consume:diff()} from *Stock*:\ngain {Block:diff()} *Block*.",
