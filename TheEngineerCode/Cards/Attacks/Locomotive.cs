@@ -157,6 +157,6 @@ public sealed class Locomotive : TheEngineerCard
 
     private static bool IsWagon(CardModel card)
     {
-        return card.Tags.Contains(TheEngineerCardTags.Wagon);
+        return card.Keywords.Contains(TheEngineerKeyWords.Wagon);
     }
 }
