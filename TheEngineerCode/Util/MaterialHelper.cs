@@ -107,8 +107,15 @@ public static class MaterialHelper
         if (materials.Count + copperAmount < amount)
             return false;
 
-        var copperToSpend = Math.Min(copperAmount, amount);
-        var materialToSpend = amount - copperToSpend;
+        var handMaterialCount = materials.Count(
+            material => material.Pile == PileType.Hand.GetPile(owner));
+
+        var handMaterialToSpend = Math.Min(handMaterialCount, amount);
+        var copperToSpend = Math.Min(copperAmount, amount - handMaterialToSpend);
+        var remainingMaterialToSpend = amount - handMaterialToSpend - copperToSpend;
+
+        for (var i = 0; i < handMaterialToSpend; i++)
+            await ExhaustMaterial(choiceContext, materials[i].Card);
 
         await SpendCopper(
             owner,
@@ -116,8 +123,10 @@ public static class MaterialHelper
             copperToSpend,
             causedBy);
 
-        for (var i = 0; i < materialToSpend; i++)
-            await ExhaustMaterial(choiceContext, materials[i].Card);
+        for (var i = 0; i < remainingMaterialToSpend; i++)
+            await ExhaustMaterial(
+                choiceContext,
+                materials[handMaterialToSpend + i].Card);
 
         await EngineerHooks.OnConsumed(
             owner.Creature.CombatState,
@@ -158,13 +167,18 @@ public static class MaterialHelper
         if (amount <= 0)
             return 0;
 
+        var handPile = PileType.Hand.GetPile(owner);
+
+        foreach (var material in materials.Where(m => m.Pile == handPile))
+            await ExhaustMaterial(choiceContext, material.Card);
+
         await SpendCopper(
             owner,
             choiceContext,
             copperAmount,
             causedBy);
 
-        foreach (var material in materials)
+        foreach (var material in materials.Where(m => m.Pile != handPile))
             await ExhaustMaterial(choiceContext, material.Card);
 
         await EngineerHooks.OnConsumed(

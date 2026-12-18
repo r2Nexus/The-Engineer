@@ -144,6 +144,6 @@
   "THEENGINEER-KOVAREX_PROCESS_POWER.title": "Kovarex Process",
 
   "THEENGINEER-COPPER_POWER.description": "#Counts as *Material in *Hand. Gets *Consumed first.",
-  "THEENGINEER-COPPER_POWER.smartDescription": "#Counts as *Material in *Hand. Gets *Consumed first.",
+  "THEENGINEER-COPPER_POWER.smartDescription": "#Counts as *Material in *Hand. Gets *Consumed after *Material* cards.",
   "THEENGINEER-COPPER_POWER.title": "Copper"
 }
