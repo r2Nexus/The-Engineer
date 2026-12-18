@@ -24,8 +24,8 @@ public sealed class Exoskeleton() : TheEngineerCard(
     private const decimal BASE_BLOCK = 7m;
     private const decimal UPGRADE_BLOCK = 3m;
 
-    private const decimal BASE_DEXTERITY = 3m;
-    private const decimal UPGRADE_DEXTERITY = 0m;
+    private const decimal BASE_STRETCH = 4m;
+    private const decimal UPGRADE_STRETCH = 2m;
 
     private const decimal BASE_CHARGE_INITIAL = 0m;
     private const decimal UPGRADE_CHARGE_INITIAL = 3m;
@@ -37,7 +37,7 @@ public sealed class Exoskeleton() : TheEngineerCard(
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromPower<DexterityPower>()
+        HoverTipFactory.FromPower<StretchPower>()
     ];
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
@@ -45,7 +45,7 @@ public sealed class Exoskeleton() : TheEngineerCard(
         new ChargeInitialVar(BASE_CHARGE_INITIAL),
         new ChargeCurrentVar(BASE_CHARGE_INITIAL),
         new ChargeMaxVar(BASE_CHARGE_MAX),
-        new PowerVar<ExoskeletonPower>(BASE_DEXTERITY)
+        new PowerVar<StretchPower>(BASE_STRETCH)
     ];
 
     protected override async Task OnPlay(
@@ -60,14 +60,14 @@ public sealed class Exoskeleton() : TheEngineerCard(
 
         if (await ChargeHelper.TrySpendFullCharge(choiceContext, this, this))
         {
-            await CommonActions.ApplySelf<ExoskeletonPower>(choiceContext,this);
+            await CommonActions.ApplySelf<StretchPower>(choiceContext,this);
         }
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(UPGRADE_BLOCK);
-        //DynamicVars.Power<DexterityPower>().UpgradeValueBy(UPGRADE_DEXTERITY);
+        DynamicVars.Power<StretchPower>().UpgradeValueBy(UPGRADE_STRETCH);
         DynamicVars.ChargeInitial().UpgradeValueBy(UPGRADE_CHARGE_INITIAL);
         DynamicVars.ChargeCurrent().UpgradeValueBy(UPGRADE_CHARGE_INITIAL);
         DynamicVars.ChargeMax().UpgradeValueBy(UPGRADE_CHARGE_MAX);
