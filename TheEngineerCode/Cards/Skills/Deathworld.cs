@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Models;
 using TheEngineer.TheEngineerCode.Cards;
 using TheEngineer.TheEngineerCode.Cards.Powers;
 using TheEngineer.TheEngineerCode.Character;
+using TheEngineer.TheEngineerCode.Util;
 
 namespace TheEngineer.TheEngineerCode.Cards.Skills;
 
@@ -32,7 +33,8 @@ public class Deathworld() : TheEngineerCard(1,
     [
         HoverTipFactory.FromCard<BlackScience>(),
         HoverTipFactory.FromKeyword(TheEngineerKeyWords.Science),
-        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Material)
+        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Material),
+        EngineerHoverTips.GetStaticHoverTip("THEENGINEER-PRODUCEALL")
     ];
 
     protected override async Task OnPlay(
@@ -44,7 +46,7 @@ public class Deathworld() : TheEngineerCard(1,
         {
             if (CombatState != null) cards.Add(CombatState.CreateCard<BlackScience>(Owner));
         }
-        await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, Owner);
+        await MaterialHelper.ProduceMaterial(this,choiceContext, MaterialDestination.Hand, cards);
     }
 
     protected override void OnUpgrade()
