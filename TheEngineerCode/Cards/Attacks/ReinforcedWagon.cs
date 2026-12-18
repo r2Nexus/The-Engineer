@@ -32,7 +32,7 @@ public class ReinforcedWagon() : TheEngineerCard(1,
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(BASE_DAMAGE,ValueProp.Move),
-        new BlockVar(BASE_BLOCK, ValueProp.Unpowered)
+        new BlockVar(BASE_BLOCK, ValueProp.Move)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
