@@ -11,7 +11,7 @@ namespace TheEngineer.TheEngineerCode.Powers;
 
 public class OilSpillPower : TheEngineerPower
 {
-    public override PowerType Type => PowerType.Buff;
+    public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
     
     public override async Task AfterPowerAmountChanged(
