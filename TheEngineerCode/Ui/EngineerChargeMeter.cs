@@ -112,7 +112,13 @@ public static class NCardReadyChargeMeterPatch
     [HarmonyPostfix]
     public static void Postfix(NCard __instance)
     {
-        if (__instance.GetNodeOrNull<EngineerChargeMeter>(
+        var container = __instance.GetNodeOrNull<Control>(
+            "%CardContainer");
+
+        if (container == null)
+            return;
+
+        if (container.GetNodeOrNull<EngineerChargeMeter>(
                 nameof(EngineerChargeMeter)) != null)
         {
             return;
@@ -130,6 +136,6 @@ public static class NCardReadyChargeMeterPatch
         meter.ZIndex = 0;
         meter.ZAsRelative = true;
 
-        __instance.AddChild(meter);
+        container.AddChild(meter);
     }
 }
