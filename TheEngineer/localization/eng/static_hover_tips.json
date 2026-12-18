@@ -9,7 +9,7 @@
   "THEENGINEER-PRODUCE.description": "#Create [blue]{Produce}[/blue] {Produce:plural:*Iron* *Plate*|*Iron* *Plates*} in your *Hand.",
 
   "THEENGINEER-PRODUCEALL.title": "Produce",
-  "THEENGINEER-PRODUCEALL.description": "#*Create *Iron *Plate in your *Hand.",
+  "THEENGINEER-PRODUCEALL.description": "#*Create a *Material* card in your hand.\nIf not specified, it will be *Iron* *Plate*.",
   
   "THEENGINEER-STOCK.title": "Stock",
   "THEENGINEER-STOCK.description": "#*Stock refers to your *Hand, *Draw *Pile and *Discard *Pile specifically in this order.",

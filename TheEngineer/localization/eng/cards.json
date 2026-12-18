@@ -294,7 +294,7 @@
   "THEENGINEER-SCIENTIFIC_FORM.description": "#At the start of your turn, add {ScientificFormPower:diff()} random *Science cards to your *Hand.",
   "THEENGINEER-SCIENTIFIC_FORM.title": "Scientific Form",
 
-  "THEENGINEER-GLEBA_SPECIAL.description": "#Add *Ethereal to 2 random cards in your hand.\nAdd 2 random *Science cards to your *Hand.",
+  "THEENGINEER-GLEBA_SPECIAL.description": "#Add *Ethereal to 2 random cards in your *Hand*.\n*Produce* 2 random *Science cards.",
   "THEENGINEER-GLEBA_SPECIAL.title": "Gleba Special",
 
   "THEENGINEER-POLLUTION_CLOUD.description": "#Whenever you *Produce\ndeal {PollutionCloudPower:diff()} damage to ALL enemies.",

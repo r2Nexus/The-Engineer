@@ -29,7 +29,9 @@ public class GlebaSpecial() : TheEngineerCard(1,
     [
         HoverTipFactory.FromKeyword(CardKeyword.Ethereal),
         EngineerCycleHoverTips.ForKeyword(TheEngineerKeyWords.Science),
-        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Material)
+        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Science),
+        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Material),
+        EngineerHoverTips.GetStaticHoverTip("THEENGINEER-PRODUCEALL")
     ];
 
     protected override async Task OnPlay(
@@ -76,13 +78,7 @@ public class GlebaSpecial() : TheEngineerCard(1,
                 Owner.RunState.Rng.CombatCardGeneration)
             .ToList();
 
-        foreach (CardModel card in cards)
-        {
-            await CardPileCmd.AddGeneratedCardToCombat(
-                card,
-                PileType.Hand,
-                Owner);
-        }
+        await MaterialHelper.ProduceMaterial(this,choiceContext, MaterialDestination.Hand, cards);
     }
 
     protected override void OnUpgrade()
