@@ -78,7 +78,7 @@ public sealed class PersonalBattery() : TheEngineerCard(
             powerCells.Add(powerCell);
         }
         
-        await MaterialHelper.ProduceMaterial(this,choiceContext, MaterialDestination.Hand, powerCells, Owner,order);
+        await MaterialHelper.ProduceMaterial(this,choiceContext, destination, powerCells, Owner,order);
     }
 
     protected override void OnUpgrade()
