@@ -286,11 +286,24 @@ public static class MaterialHelper
 
         foreach (var material in materials)
         {
-            await CardPileCmd.AddGeneratedCardToCombat(
-                material,
-                pileType,
-                target,
-                cardPilePosition);
+            if (cardPilePosition == CardPilePosition.Random)
+            {
+                CardCmd.PreviewCardPileAdd(
+                        await CardPileCmd.AddGeneratedCardToCombat(
+                            material,
+                            pileType,
+                            target,
+                            cardPilePosition)
+                );
+            }
+            else
+            {
+                await CardPileCmd.AddGeneratedCardToCombat(
+                    material,
+                    pileType,
+                    target,
+                    cardPilePosition);
+            }
 
             produced++;
         }

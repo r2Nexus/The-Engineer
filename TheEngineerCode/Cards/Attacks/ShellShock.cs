@@ -5,9 +5,11 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using TheEngineer.TheEngineerCode.Cards;
 using TheEngineer.TheEngineerCode.Character;
+using TheEngineer.TheEngineerCode.Util;
 
 namespace TheEngineer.TheEngineerCode.Cards.Attacks;
 
@@ -44,18 +46,16 @@ public class ShellShock() : TheEngineerCard(2,
         foreach (Creature ally in (IEnumerable<Creature>)CombatState.PlayerCreatures
                      .Where(c => c.IsAlive).ToList())
         {
+            
+            var cards = new List<CardModel>();
+            
             for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
             {
                 ArtilleryShell shell = CombatState.CreateCard<ArtilleryShell>(ally.Player);
             
-                CardCmd.PreviewCardPileAdd(
-                    await CardPileCmd.AddGeneratedCardToCombat(
-                        shell,
-                        PileType.Draw,
-                        ally.Player,
-                        CardPilePosition.Random)
-                );
+                cards.Add(shell);
             }
+            await MaterialHelper.ProduceMaterial(this,choiceContext, MaterialDestination.Draw, cards, ally.Player, CardPilePosition.Random);
         }
     }
 
