@@ -35,7 +35,9 @@ public sealed class Laboratory() : TheEngineerCard(
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        EngineerCycleHoverTips.ForKeyword(TheEngineerKeyWords.Science)
+        EngineerCycleHoverTips.ForKeyword(TheEngineerKeyWords.Science),
+        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Science),
+        EngineerHoverTips.GetStaticHoverTip("THEENGINEER-PRODUCEALL")
     ];
 
     protected override HashSet<CardTag> CanonicalTags =>
@@ -82,11 +84,8 @@ public sealed class Laboratory() : TheEngineerCard(
             foreach (CardModel card in cards)
             {
                 card.SetToFreeThisTurn();
-                await CardPileCmd.AddGeneratedCardToCombat(
-                    card,
-                    PileType.Hand,
-                    Owner);
             }
+            await MaterialHelper.ProduceMaterial(this,choiceContext, MaterialDestination.Hand, cards);
         }
     }
 

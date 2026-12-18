@@ -197,7 +197,7 @@
   "THEENGINEER-TRAIN_STOP.description": "#At the start of your turn, add a random *Wagon card to your [gold]Hand[/gold]. It gains [gold]Ethereal[/gold].",
 
   "THEENGINEER-LABORATORY.title": "Laboratory",
-  "THEENGINEER-LABORATORY.description": "#Draw 2 cards.\n[gold]Charge[/gold]: Add {Cards:diff()} random *Science card{Cards:plural:|s} to your [gold]Hand[/gold]. {Cards:plural:It costs|They cost} 0 this turn.",
+  "THEENGINEER-LABORATORY.description": "#Draw 2 cards.\n[gold]Charge[/gold]: *Produce* {Cards:diff()} random *Science card{Cards:plural:|s} to your [gold]Hand[/gold]. {Cards:plural:It costs|They cost} 0 this turn.",
 
   "THEENGINEER-POWER_CELL.title": "Power Cell",
   "THEENGINEER-POWER_CELL.description": "Gain {Energy:energyIcons()}.\nGain {PersonalBatteryPower:diff()} [gold]Focus[/gold] this turn.",
