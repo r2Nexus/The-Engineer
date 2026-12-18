@@ -23,6 +23,7 @@ public class Excavate() : TheEngineerCard(
 
     private const decimal BASE_PRODUCE = 2m;
     private const decimal BASE_COPPER = 2m;
+    private const decimal UPGRADE_COPPER = 1m;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -58,5 +59,6 @@ public class Excavate() : TheEngineerCard(
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(UPGRADE_DAMAGE);
+        DynamicVars.Power<CopperPower>().UpgradeValueBy(UPGRADE_COPPER);
     }
 }
