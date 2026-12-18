@@ -26,7 +26,8 @@ public class ScientificForm() : TheEngineerCard(3,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         EngineerCycleHoverTips.ForKeyword(TheEngineerKeyWords.Science),
-        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Material)
+        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Material),
+        HoverTipFactory.FromKeyword(TheEngineerKeyWords.Science)
     ];
 
     protected override async Task OnPlay(

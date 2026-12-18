@@ -291,7 +291,7 @@
   "THEENGINEER-DEATHWORLD.description": "#*Produce {Cards:diff()} *Black *Sciences to your *Hand.",
   "THEENGINEER-DEATHWORLD.title": "Deathworld",
 
-  "THEENGINEER-SCIENTIFIC_FORM.description": "#At the start of your turn, add {ScientificFormPower:diff()} random *Science cards to your *Hand.",
+  "THEENGINEER-SCIENTIFIC_FORM.description": "#At the start of your turn, *Produce* {ScientificFormPower:diff()} random *Science cards.",
   "THEENGINEER-SCIENTIFIC_FORM.title": "Scientific Form",
 
   "THEENGINEER-GLEBA_SPECIAL.description": "#Add *Ethereal to 2 random cards in your *Hand*.\n*Produce* 2 random *Science cards.",

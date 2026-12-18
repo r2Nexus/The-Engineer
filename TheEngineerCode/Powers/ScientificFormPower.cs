@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
 using TheEngineer.TheEngineerCode.Cards.Skills;
 using TheEngineer.TheEngineerCode.Character;
+using TheEngineer.TheEngineerCode.Util;
 
 namespace TheEngineer.TheEngineerCode.Powers;
 
@@ -26,6 +27,8 @@ public class ScientificFormPower :TheEngineerPower
         if (player != Owner.Player)
             return;
 
+        var cards = new List<CardModel>();
+        
         for (int i = 0; i < Amount; ++i)
         {
             
@@ -40,11 +43,10 @@ public class ScientificFormPower :TheEngineerPower
                 scienceCards,
                 1,
                 Owner.Player.RunState.Rng.CombatCardGeneration);
-
-            await CardPileCmd.AddGeneratedCardToCombat(
-                card.First(),
-                PileType.Hand,
-                Owner.Player);
+            
+            cards.Add(card.First());
         }
+        
+        await MaterialHelper.ProduceMaterial(this,choiceContext, MaterialDestination.Hand, cards);
     }
 }

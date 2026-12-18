@@ -40,8 +40,8 @@
   "THEENGINEER-SLOWDOWN_CAPSULE_POWER.smartDescription": "This turn, your [gold]Land Mine[/gold]s apply [blue]{Amount}[/blue] [gold]Weak[/gold].",
 
   "THEENGINEER-PUMPJACK_POWER.title": "Pumpjack",
-  "THEENGINEER-PUMPJACK_POWER.description": "At the start of your turn, *Produce* 1 Oil Barrel to your hand.",
-  "THEENGINEER-PUMPJACK_POWER.smartDescription": "At the start of your turn, *Produce* [blue]{Amount}[/blue] Oil Barrel{Amount:plural:|s} to your hand.",
+  "THEENGINEER-PUMPJACK_POWER.description": "At the start of your turn, *Produce* 1 Oil Barrel.",
+  "THEENGINEER-PUMPJACK_POWER.smartDescription": "At the start of your turn, *Produce* [blue]{Amount}[/blue] Oil Barrel{Amount:plural:|s}.",
 
   "THEENGINEER-REPAIR_SYSTEM_POWER.title": "Repair System",
   "THEENGINEER-REPAIR_SYSTEM_POWER.description": "Whenever you [gold]Consume[/gold], gain 1 [gold]Block[/gold].",
@@ -127,8 +127,8 @@
   "THEENGINEER-FLAME_TURRET_POWER.smartDescription": "#Turrets apply {Amount} *Oil. *Turrets target the enemy with the most *Residue.",
   "THEENGINEER-FLAME_TURRET_POWER.title": "Flame Turret",
 
-  "THEENGINEER-SCIENTIFIC_FORM_POWER.description": "#At the start of your turn, add *Science card to your *Hand.",
-  "THEENGINEER-SCIENTIFIC_FORM_POWER.smartDescription": "#At the start of your turn, add {Amount} *Science card{Amount:plural:|s} to your *Hand.",
+  "THEENGINEER-SCIENTIFIC_FORM_POWER.description": "#At the start of your turn, *Produce* *Science card.",
+  "THEENGINEER-SCIENTIFIC_FORM_POWER.smartDescription": "#At the start of your turn, *Produce* {Amount} *Science card{Amount:plural:|s}.",
   "THEENGINEER-SCIENTIFIC_FORM_POWER.title": "Scientific Form",
 
   "THEENGINEER-POLLUTION_CLOUD_POWER.description": "#Whenever you *Produce, deal damage to ALL enemies.",
