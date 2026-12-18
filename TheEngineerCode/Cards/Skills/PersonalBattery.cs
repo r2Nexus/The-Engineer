@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using TheEngineer.TheEngineerCode.Character;
 using TheEngineer.TheEngineerCode.Powers;
 using TheEngineer.TheEngineerCode.Util;
@@ -28,7 +29,8 @@ public sealed class PersonalBattery() : TheEngineerCard(
     [
         HoverTipFactory.FromCard<PowerCell>(IsUpgraded),
         EnergyHoverTip,
-        HoverTipFactory.FromPower<PersonalBatteryPower>()
+        HoverTipFactory.FromPower<PersonalBatteryPower>(),
+        EngineerHoverTips.GetStaticHoverTip("THEENGINEER-PRODUCEALL")
     ];
 
     
@@ -58,25 +60,25 @@ public sealed class PersonalBattery() : TheEngineerCard(
 
         bool charged = await ChargeHelper.TrySpendFullCharge(choiceContext, this, this);
 
-        PileType destination = charged
-            ? PileType.Hand
-            : PileType.Draw;
+        var destination = charged
+            ? MaterialDestination.Hand
+            : MaterialDestination.Draw;
+        var order = charged
+            ? CardPilePosition.Bottom
+            : CardPilePosition.Random;
 
+        var powerCells = new List<CardModel>();
+        
         for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
         {
             PowerCell powerCell = CombatState.CreateCard<PowerCell>(Owner);
 
             if (IsUpgraded)
                 CardCmd.Upgrade(powerCell);
-            
-            CardCmd.PreviewCardPileAdd(
-            await CardPileCmd.AddGeneratedCardToCombat(
-                powerCell,
-                destination,
-                Owner,
-                CardPilePosition.Random)
-                );
+            powerCells.Add(powerCell);
         }
+        
+        await MaterialHelper.ProduceMaterial(this,choiceContext, MaterialDestination.Hand, powerCells, Owner,order);
     }
 
     protected override void OnUpgrade()

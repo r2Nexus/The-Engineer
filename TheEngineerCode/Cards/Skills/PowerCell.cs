@@ -25,7 +25,8 @@ public sealed class PowerCell() : TheEngineerCard(
 
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CardKeyword.Exhaust
+        CardKeyword.Exhaust,
+        TheEngineerKeyWords.Material
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>

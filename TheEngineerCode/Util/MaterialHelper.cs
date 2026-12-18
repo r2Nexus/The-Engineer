@@ -261,7 +261,8 @@ public static class MaterialHelper
         PlayerChoiceContext choiceContext,
         MaterialDestination destination,
         List<CardModel> materials,
-        Player? target = null)
+        Player? target = null,
+        CardPilePosition cardPilePosition = CardPilePosition.Bottom)
     {
         if (materials.Count == 0 || materials.Any(m => !IsMaterial(m)))
             return 0;
@@ -288,7 +289,8 @@ public static class MaterialHelper
             await CardPileCmd.AddGeneratedCardToCombat(
                 material,
                 pileType,
-                target);
+                target,
+                cardPilePosition);
 
             produced++;
         }
@@ -312,7 +314,8 @@ public static class MaterialHelper
         PlayerChoiceContext choiceContext,
         MaterialDestination destination,
         List<CardModel> materials,
-        Player? target = null)
+        Player? target = null,
+        CardPilePosition cardPilePosition = CardPilePosition.Bottom)
     {
         if (materials.Count == 0 || materials.Any(m => !IsMaterial(m)))
             return 0;
@@ -339,7 +342,8 @@ public static class MaterialHelper
             await CardPileCmd.AddGeneratedCardToCombat(
                 material,
                 pileType,
-                target);
+                target,
+                cardPilePosition);
 
             produced++;
         }
