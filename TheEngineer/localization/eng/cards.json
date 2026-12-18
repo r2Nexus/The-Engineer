@@ -126,7 +126,7 @@
   "THEENGINEER-STEAM_BATTERY.description": "#Gain {Block:diff()} [gold]Block[/gold].\n*Consume* 1:\nNext turn, gain {Energy:energyIcons()}.",
 
   "THEENGINEER-PUMPJACK.title": "Pumpjack",
-  "THEENGINEER-PUMPJACK.description": "#{IfUpgraded:show:Now and at|At} the start of your turn, add 1 *Oil *Barrel to your [gold]Hand[/gold].",
+  "THEENGINEER-PUMPJACK.description": "#{IfUpgraded:show:Now and at|At} the start of your turn, *Produce* 1 *Oil *Barrel.",
 
   "THEENGINEER-REFINERY.title": "Refinery",
   "THEENGINEER-REFINERY.description": "#Trigger *Oil on ALL enemies.\n*Gain 1 *Block for every 3 *Oil spent.{InCombat:\n(Currently: {BlockAmount:diff() *Block*})|}",
@@ -197,7 +197,7 @@
   "THEENGINEER-TRAIN_STOP.description": "#At the start of your turn, add a random *Wagon card to your [gold]Hand[/gold]. It gains [gold]Ethereal[/gold].",
 
   "THEENGINEER-LABORATORY.title": "Laboratory",
-  "THEENGINEER-LABORATORY.description": "#Draw 2 cards.\n[gold]Charge[/gold]: *Produce* {Cards:diff()} random *Science card{Cards:plural:|s} to your [gold]Hand[/gold]. {Cards:plural:It costs|They cost} 0 this turn.",
+  "THEENGINEER-LABORATORY.description": "#Draw 2 cards.\n[gold]Charge[/gold]: *Produce* {Cards:diff()} random *Science card{Cards:plural:|s}. {Cards:plural:It costs|They cost} 0 this turn.",
 
   "THEENGINEER-POWER_CELL.title": "Power Cell",
   "THEENGINEER-POWER_CELL.description": "Gain {Energy:energyIcons()}.\nGain {PersonalBatteryPower:diff()} [gold]Focus[/gold] this turn.",

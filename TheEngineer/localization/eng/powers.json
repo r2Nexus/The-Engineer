@@ -40,8 +40,8 @@
   "THEENGINEER-SLOWDOWN_CAPSULE_POWER.smartDescription": "This turn, your [gold]Land Mine[/gold]s apply [blue]{Amount}[/blue] [gold]Weak[/gold].",
 
   "THEENGINEER-PUMPJACK_POWER.title": "Pumpjack",
-  "THEENGINEER-PUMPJACK_POWER.description": "At the start of your turn, add 1 Oil Barrel to your hand.",
-  "THEENGINEER-PUMPJACK_POWER.smartDescription": "At the start of your turn, add [blue]{Amount}[/blue] Oil Barrel{Amount:plural:|s} to your hand.",
+  "THEENGINEER-PUMPJACK_POWER.description": "At the start of your turn, *Produce* 1 Oil Barrel to your hand.",
+  "THEENGINEER-PUMPJACK_POWER.smartDescription": "At the start of your turn, *Produce* [blue]{Amount}[/blue] Oil Barrel{Amount:plural:|s} to your hand.",
 
   "THEENGINEER-REPAIR_SYSTEM_POWER.title": "Repair System",
   "THEENGINEER-REPAIR_SYSTEM_POWER.description": "Whenever you [gold]Consume[/gold], gain 1 [gold]Block[/gold].",

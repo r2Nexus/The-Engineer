@@ -10,6 +10,7 @@ using TheEngineer.TheEngineerCode.Cards;
 using TheEngineer.TheEngineerCode.Cards.Skills;
 using TheEngineer.TheEngineerCode.Character;
 using TheEngineer.TheEngineerCode.Powers;
+using TheEngineer.TheEngineerCode.Util;
 
 namespace TheEngineer.TheEngineerCode.Cards.Powers;
 
@@ -22,7 +23,8 @@ public class Pumpjack() : TheEngineerCard(2,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromCard<OilBarrel>(),
-        HoverTipFactory.FromPower<OilPower>()
+        HoverTipFactory.FromPower<OilPower>(),
+        EngineerHoverTips.GetStaticHoverTip("THEENGINEER-PRODUCEALL")
     ];
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new PowerVar<PumpjackPower>(1)

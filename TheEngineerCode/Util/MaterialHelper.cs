@@ -307,6 +307,57 @@ public static class MaterialHelper
         return produced;
     }
     
+    public static async Task<int> ProduceMaterial(
+        PowerModel sourcePower,
+        PlayerChoiceContext choiceContext,
+        MaterialDestination destination,
+        List<CardModel> materials,
+        Player? target = null)
+    {
+        if (materials.Count == 0 || materials.Any(m => !IsMaterial(m)))
+            return 0;
+
+        target ??= sourcePower.Owner.Player;
+
+        var combatState = target?.Creature.CombatState;
+
+        if (combatState == null)
+            return 0;
+
+        PileType pileType = destination switch
+        {
+            MaterialDestination.Hand => PileType.Hand,
+            MaterialDestination.Draw => PileType.Draw,
+            MaterialDestination.Discard => PileType.Discard,
+            _ => throw new ArgumentOutOfRangeException(nameof(destination))
+        };
+
+        var produced = 0;
+
+        foreach (var material in materials)
+        {
+            await CardPileCmd.AddGeneratedCardToCombat(
+                material,
+                pileType,
+                target);
+
+            produced++;
+        }
+
+        if (produced > 0)
+        {
+            await EngineerHooks.OnProduced(
+                combatState,
+                choiceContext,
+                sourcePower.Owner.Player!,
+                produced,
+                destination,
+                null);
+        }
+
+        return produced;
+    }
+    
     private static CardModel CreateProducedMaterial(
         Player owner,
         ICombatState combatState)
